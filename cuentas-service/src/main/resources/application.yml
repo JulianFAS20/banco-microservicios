@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: cuentas-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cuentas_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+
+app:
+  messaging:
+    exchange: ${APP_MESSAGING_EXCHANGE:clientes.exchange}
+    queue: ${APP_MESSAGING_QUEUE:cuentas.clientes.queue}
+    routing-key: cliente.*
+    dead-letter-exchange: cuentas.clientes.dlx
+    dead-letter-queue: cuentas.clientes.dlq
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

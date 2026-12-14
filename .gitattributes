@@ -1,0 +1,12 @@
+# Normalizacion de finales de linea
+* text=auto
+
+# Scripts de Unix (macOS / Linux): siempre LF
+*.sh       text eol=lf
+*.command  text eol=lf
+mvnw       text eol=lf
+
+# Scripts de Windows: siempre CRLF
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
